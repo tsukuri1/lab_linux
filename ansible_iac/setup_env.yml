@@ -1,0 +1,26 @@
+---
+- name: Configure local web environment
+  hosts: local
+  become: true
+  tasks:
+    - name: Install Nginx package
+      ansible.builtin.apt:
+        name: nginx
+        state: present
+        update_cache: true
+        cache_valid_time: 3600
+
+    - name: Publish custom web page
+      ansible.builtin.copy:
+        dest: /var/www/html/index.html
+        content: |
+          <h1>Linux environment configured with Ansible</h1>
+        owner: root
+        group: root
+        mode: '0644'
+
+    - name: Enable and start Nginx
+      ansible.builtin.service:
+        name: nginx
+        state: started
+        enabled: true
